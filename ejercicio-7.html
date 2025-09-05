@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ejercicio 7</title>
+  <link rel="stylesheet" href="./css/normalize.css">
+  <link rel="stylesheet" href="./css/styles.css">
+  <style>
+    body { padding: 2rem; font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif; }
+    .container { max-width: 900px; margin: 0 auto; }
+    pre { background: #f6f8fa; padding: 1rem; border-radius: 8px; overflow:auto; white-space: pre-wrap; }
+    input, button { font-size: 1rem; padding: .5rem .75rem; }
+    .controls { display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:1rem; }
+    a.back { display:inline-block; margin-bottom:1rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="back" href="./index.html">← Volver al índice</a>
+    <h1>Ejercicio 7</h1>
+    <p>Comprueba si una frase es palíndromo (ignora espacios, signos y tildes).</p>
+    <div class="controls"><input id="inp" placeholder="Frase" value="Dábale arroz a la zorra el abad" /><button id="run">Ejecutar</button></div>
+    <h3>Resultado</h3>
+    <pre id="result"></pre>
+  </div>
+  <script>
+  function renderResult(content) {
+    const el = document.getElementById("result");
+    el.textContent = typeof content === "string" ? content : JSON.stringify(content, null, 2);
+  }
+  
+  
+document.addEventListener('DOMContentLoaded', ()=>{
+  const btn = document.getElementById('run');
+  const inp = document.getElementById('inp');
+  const run = () => {
+    try {
+      renderResult(((p)=>{ const original=String(p??''); const clean=original.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,''); const isPal=clean===Array.from(clean).reverse().join(''); return `La frase '${original}' ${isPal?'es':'NO es'} un palíndromo`; })(inp.value));
+    } catch (err) {
+      const out = String(err && err.stack || err);
+      console.error(err);
+      const el = document.getElementById("result");
+      el.textContent = "⚠️ Error: " + out;
+    }
+  };
+  btn?.addEventListener('click', run);
+  run();
+});
+
+  </script>
+</body>
+</html>

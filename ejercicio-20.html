@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ejercicio 20</title>
+  <link rel="stylesheet" href="./css/normalize.css">
+  <link rel="stylesheet" href="./css/styles.css">
+  <style>
+    body { padding: 2rem; font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif; }
+    .container { max-width: 900px; margin: 0 auto; }
+    pre { background: #f6f8fa; padding: 1rem; border-radius: 8px; overflow:auto; white-space: pre-wrap; }
+    input, button { font-size: 1rem; padding: .5rem .75rem; }
+    .controls { display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:1rem; }
+    a.back { display:inline-block; margin-bottom:1rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="back" href="./index.html">← Volver al índice</a>
+    <h1>Ejercicio 20</h1>
+    <p>Calcula el n-ésimo número de Fibonacci y lo muestra en un mensaje.</p>
+    <div class="controls"><input id="inp" type="number" value="20" /><button id="run">Ejecutar</button></div>
+    <h3>Resultado</h3>
+    <pre id="result"></pre>
+  </div>
+  <script>
+  function renderResult(content) {
+    const el = document.getElementById("result");
+    el.textContent = typeof content === "string" ? content : JSON.stringify(content, null, 2);
+  }
+  
+  
+document.addEventListener('DOMContentLoaded', ()=>{
+  const btn = document.getElementById('run');
+  const inp = document.getElementById('inp');
+  const run = () => {
+    try {
+      renderResult(((n)=>{ const k=Number(n); if(!Number.isInteger(k)||k<0||k>70) return null; const fib=(x)=>{ if(x===0) return 0; if(x===1) return 1; let a=0,b=1; for(let i=2;i<=x;i++){{ [a,b]=[b,a+b]; }} return b; }; const ord=(n)=>({1:'primer',2:'segundo',3:'tercer',4:'cuarto',5:'quinto',6:'sexto',7:'séptimo',8:'octavo',9:'noveno',10:'décimo',11:'undécimo',12:'duodécimo',13:'decimotercero',14:'decimocuarto',15:'decimoquinto',16:'decimosexto',17:'decimoséptimo',18:'decimoctavo',19:'decimonoveno',20:'vigésimo'})[n] ?? (n+'º'); return `El ${ord(k)} número de la serie de Fibonacci es ${fib(k)}`; })(Number(inp.value)));
+    } catch (err) {
+      const out = String(err && err.stack || err);
+      console.error(err);
+      const el = document.getElementById("result");
+      el.textContent = "⚠️ Error: " + out;
+    }
+  };
+  btn?.addEventListener('click', run);
+  run();
+});
+
+  </script>
+</body>
+</html>
